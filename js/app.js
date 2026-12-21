@@ -34,7 +34,7 @@ const row = (a, b) => `<div class="row">${a}${b}</div>`,
   label = (s) => `<small>${s}</small>`;
 let pendingHeader;
 function header(sub, title) {
-  const logoPath = document.documentElement.dataset.theme === "dark" ? "white%20logo.png" : "black%20logo.png";
+  const logoPath = document.documentElement.dataset.theme === "dark" ? "./assets/white-logo.png" : "./assets/black-logo.png";
   pendingHeader =
     row(
       page === "index"
@@ -727,7 +727,7 @@ document.oninput = (e) => {
     state.liteMode = $("#lite-mode").checked;
     appearance.apply(state.themeMode, state.liteMode, true);
     const logoImage = document.querySelector(".kwatha-logo");
-    if (logoImage) logoImage.src = document.documentElement.dataset.theme === "dark" ? "white%20logo.png" : "black%20logo.png";
+    if (logoImage) logoImage.src = document.documentElement.dataset.theme === "dark" ? "./assets/white-logo.png" : "./assets/black-logo.png";
     save();
     return;
   }

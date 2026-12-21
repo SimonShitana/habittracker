@@ -1,4 +1,4 @@
-﻿const CACHE = "kwatha-static-v2";
+﻿const CACHE = "kwatha-static-v3";
 const CORE = [
   "./",
   "./index.html",

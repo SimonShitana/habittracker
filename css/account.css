@@ -38,7 +38,7 @@ body.starting:has(.ready) {
   object-fit: contain;
 }
 [data-theme="dark"] .account-logo {
-  content: url("../white%20logo.png");
+  content: url("../assets/white-logo.png");
 }
 .mark {
   display: grid;
