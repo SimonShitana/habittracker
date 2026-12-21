@@ -38,7 +38,7 @@ function header(sub, title) {
   pendingHeader =
     row(
       page === "index"
-        ? `<div class="home-brand"><img class="kwatha-logo" src="${logoPath}" alt="Kwatha"><div>${label(sub)}<h1>${title}</h1></div></div>`
+        ? `<div class="home-brand"><img class="kwatha-logo" src="${logoPath}" alt="Kwatha"></div>`
         : `<div class="page-brand"><img class="kwatha-logo" src="${logoPath}" alt="Kwatha"><div>${label(sub)}<h1>${title}</h1></div></div>`,
       page === "journal"
         ? `<a class="avatar" href="index.html" aria-label="Home">${icon("Home")}</a>`
@@ -87,11 +87,10 @@ function home(s) {
     diff = s.previous === null ? null : s.weekly - s.previous;
   const hour = new Date().getHours();
   const greeting = hour < 5 ? "Time to wind down" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
-  header(
-    greeting,
-    safe(account.name.trim().split(/\s+/)[0] || account.name),
-  );
-  return `<section class="hero">${label("Daily momentum")}<div class="big">${s.streak}<span> day streak</span></div><div class="chips"><b>Best · ${s.best} days</b><b>${s.done} of ${s.size} done today</b></div><div class="week">${[...days].map((x, i) => `<b class="${s.rates[i] ? "hit" : ""} ${i === weekday(today()) ? "today" : ""}">${x}</b>`).join("")}</div></section>
+  header("", "");
+  const firstName = safe(account.name.trim().split(/\s+/)[0] || account.name);
+  return `<section class="home-greeting"><small>${greeting}</small><h1>${firstName}</h1></section>
+<section class="hero">${label("Daily momentum")}<div class="big">${s.streak}<span> day streak</span></div><div class="chips"><b>Best · ${s.best} days</b><b>${s.done} of ${s.size} done today</b></div><div class="week">${[...days].map((x, i) => `<b class="${s.rates[i] ? "hit" : ""} ${i === weekday(today()) ? "today" : ""}">${x}</b>`).join("")}</div></section>
 <div class="daily-actions">${achievements.pill()}${profileTools.rest()}</div>
 ${s.size ? "" : emptyHabits()}
 <button type="button" class="card wide announcement-button" data-do="notifications">Notifications <span aria-hidden="true">›</span></button>
@@ -219,7 +218,7 @@ function contact(sharing) {
       <label>${sharing ? "Edit the copy you want to send" : "Message"}
         <textarea name="message" rows="5" required></textarea>
       </label>
-      <p>Formspree will send your ${sharing ? "edited copy" : "topic and message"} and reply email to the Kwatha administrator at simonshitana21@gmail.com.</p>
+      <p>Your ${sharing ? "edited copy" : "message"} will be sent to the Kwatha administrator.</p>
       ${sharing ? '<label class="consent"><input type="checkbox" required>I agree to share the text above by email.</label>' : ""}
       <p role="alert"></p>
       <button type="submit" class="wide black">${sharing ? "Share by email" : "Send message"}</button>
