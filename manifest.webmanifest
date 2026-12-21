@@ -1,0 +1,99 @@
+{
+  "id": "./index.html",
+  "name": "Kwatha Habit & Focus",
+  "short_name": "Kwatha",
+  "description": "Build habits, track your progress and make space to focus.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#e8ebee",
+  "theme_color": "#e8ebee",
+  "categories": ["health", "lifestyle", "productivity"],
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "launch_handler": { "client_mode": "navigate-existing" },
+  "screenshots": [
+    {
+      "src": "./screenshots/User%20attachment.png",
+      "sizes": "343x691",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Kwatha Home dashboard"
+    },
+    {
+      "src": "./screenshots/User%20attachment2.png",
+      "sizes": "325x678",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Habits and routines"
+    },
+    {
+      "src": "./screenshots/User%20attachment3.png",
+      "sizes": "292x622",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Quit Mode check-in"
+    },
+    {
+      "src": "./screenshots/User%20attachment4.png",
+      "sizes": "302x620",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Kwatha Analytics"
+    },
+    {
+      "src": "./screenshots/User%20attachment5.png",
+      "sizes": "296x619",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Focus Timer"
+    },
+    {
+      "src": "./screenshots/User%20attachment6.png",
+      "sizes": "300x613",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Journal and Settings"
+    }
+  ],
+  "icons": [
+    {
+      "src": "./assets/icons/kwatha-app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/kwatha-app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/kwatha-app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Quit Check-In",
+      "short_name": "Quit Check-In",
+      "description": "Open your Quit Mode check-in",
+      "url": "./quit-checkin.html",
+      "icons": [{ "src": "./assets/icons/kwatha-app-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Focus Lock",
+      "short_name": "Focus",
+      "description": "Start a focused work session",
+      "url": "./focus.html",
+      "icons": [{ "src": "./assets/icons/kwatha-app-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

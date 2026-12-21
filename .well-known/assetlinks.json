@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.kwathahabittracker.twa",
+        "sha256_cert_fingerprints": ["BF:A0:AB:C3:59:6B:3A:E5:52:95:FF:20:EB:7F:EC:19:5C:68:23:0D:6A:73:60:38:C1:88:D9:55:79:B5:49:92"]
+      }
+    }]

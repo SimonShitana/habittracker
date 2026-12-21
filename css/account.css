@@ -1,0 +1,263 @@
+body.starting {
+  max-width: none;
+  padding-block: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-bottom));
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--bg);
+  color: var(--text);
+}
+.starting > :not(#welcome), #access [hidden], #access [role=alert]:empty {
+  display: none;
+}
+body.starting:has(.ready) {
+  align-content: start;
+  padding-top: max(env(safe-area-inset-top), clamp(14px, 30svh - 190px, 96px));
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 20% 0%, #dbefcb, transparent 55%),
+    linear-gradient(145deg, #f7f8f5, #e4e9e6);
+}
+#welcome {
+  width: min(100%, 440px);
+  margin: auto;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+.account-logo {
+  display: block;
+  width: min(220px, 64vw);
+  height: auto;
+  object-fit: contain;
+}
+[data-theme="dark"] .account-logo {
+  content: url("../white%20logo.png");
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(from 35deg, var(--accent) 86%, var(--ring-track) 86%);
+}
+.mark::before {
+  content: "";
+  width: 55%;
+  aspect-ratio: 1;
+  background: var(--bg);
+  border-radius: 50%;
+}
+.ready .brand {
+  flex-direction: row;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 26px;
+  font-size: 28px;
+  letter-spacing: -1px;
+}
+.ready .account-logo { width: min(180px, 52vw); }
+.ready .mark {
+  width: 35px;
+  background: conic-gradient(from 35deg, #131715 86%, #13171524 86%);
+}
+.ready .mark::before {
+  background: #e5f2db;
+}
+#access {
+  padding: clamp(18px, 6vw, 30px);
+  background: #ffffffeb;
+  border-radius: 28px;
+  box-shadow: 0 14px 48px #16291710;
+  gap: 18px;
+}
+#access h1 {
+  font-size: clamp(22px, 6vw, 27px);
+}
+#access label {
+  font-size: 13px;
+}
+#access input:not([type=checkbox]) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 7px 0 0;
+  border: 1px solid #dfe4df;
+  border-radius: 14px;
+  background: #f7f9f7;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: text;
+}
+.password {
+  display: block;
+  position: relative;
+}
+#access .password input:not([type=checkbox]) {
+  padding-right: 68px;
+}
+#reveal, #switch {
+  background: transparent;
+  box-shadow: none;
+  color: #315532;
+}
+#reveal {
+  position: absolute;
+  inset: 0 0 0 auto;
+  padding-inline: 12px;
+}
+#switch {
+  padding: 6px 0;
+}
+#access [role=alert] {
+  color: #9c3022;
+  font-size: 13px;
+}
+#access :disabled {
+  opacity: .55;
+}
+.local-note {
+  margin: 20px auto 0;
+  max-width: 320px;
+  text-align: center;
+  color: #535f58;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+[data-do=logout] {
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #welcome:not(.ready) .mark {
+    animation: bloom 1s ease-out both;
+  }
+  .ready #access {
+    animation: arrive .3s ease-out;
+  }
+}
+@keyframes bloom {
+  from { transform: rotate(-140deg) scale(.6); opacity: 0; }
+  to { transform: rotate(0) scale(1); opacity: 1; }
+}
+@keyframes arrive {
+  from { transform: translateY(10px); opacity: 0; }
+}
+
+@media (max-width: 600px), (max-height: 900px) {
+  body.starting {
+    padding-block: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-bottom));
+  }
+  .ready .brand {
+    margin-bottom: 16px;
+  }
+  #access {
+    padding-block: clamp(16px, 2.6svh, 22px);
+    gap: clamp(10px, 1.7svh, 14px);
+  }
+  #access input:not([type=checkbox]) {
+    margin-top: 4px;
+    padding-block: 11px;
+    min-height: 44px;
+  }
+  .local-note {
+    margin-top: 12px;
+  }
+}
+
+@media (max-height: 600px) {
+  .ready .brand {
+    margin-bottom: 8px;
+    font-size: 24px;
+  }
+  .ready .mark {
+    width: 30px;
+  }
+  .local-note {
+    margin-top: 8px;
+  }
+}
+
+@media (min-width: 1200px) and (min-height: 950px) {
+  #welcome.ready {
+    font-size: clamp(16px, min(1.2vw, 1.7svh), 22px);
+    width: min(100%, 27.5em);
+  }
+  .ready .brand {
+    font-size: 2em;
+  }
+  .ready .mark {
+    width: 1.25em;
+  }
+  #access {
+    padding: 2em;
+    gap: 1.2em;
+  }
+  #access h1 {
+    font-size: 1.75em;
+  }
+  #access label, #access button {
+    font-size: .9em;
+  }
+  #access input:not([type=checkbox]) {
+    font-size: 1.12em;
+    padding-block: .85em;
+  }
+  #access .password input:not([type=checkbox]) {
+    padding-right: 5em;
+  }
+  #access .wide {
+    min-height: 3.5em;
+  }
+  .local-note {
+    font-size: .8em;
+    max-width: 26em;
+  }
+}
+[data-theme=dark] body.starting:has(.ready) {
+  background: radial-gradient(ellipse at top, #2e3139, var(--bg) 80%);
+}
+[data-theme=dark] #access { background: var(--surface); border: 1px solid var(--border); }
+[data-theme=dark] #access input:not([type=checkbox]) {
+  background: var(--field);
+  border-color: var(--ring-track);
+}
+[data-theme=dark] #access :is(#reveal,#switch) { color: var(--text); background: transparent; }
+[data-theme=dark] #access [role=alert] { color: var(--error); }
+[data-theme=dark] .local-note { color: var(--text-muted); }
+[data-theme=dark] .ready .mark { background: conic-gradient(from 35deg,#fff 86%,#ffffff24 86%); }
+[data-theme=dark] .ready .mark::before { background: var(--bg); }
+
+#access[hidden], #welcome .local-note[hidden] { display: none; }
+#email-check [hidden] { display: none; }
+#email-check {
+  padding: clamp(18px, 6vw, 30px);
+  gap: 14px;
+  border-radius: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 48px #16291710;
+}
+#email-check p { overflow-wrap: anywhere; text-align: left; }
+#email-check label { font-size: 13px; }
+#email-check input {
+  min-width: 0;
+  min-height: 58px;
+  font-size: 24px;
+  letter-spacing: .24em;
+  padding-inline: 6px;
+  text-align: center;
+  cursor: text;
+  border: 1px solid var(--ring-track);
+}
+#email-check :disabled { opacity: .6; }
+#email-check #back-login { background: transparent; box-shadow: none; }
+#code-status { color: var(--text-muted); min-height: 3em; }

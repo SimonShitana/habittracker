@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kwatha</string>
+    <string name="title_activity_main">Kwatha</string>
+    <string name="package_name">com.kwatha.app</string>
+    <string name="custom_url_scheme">com.kwatha.app</string>
+</resources>
